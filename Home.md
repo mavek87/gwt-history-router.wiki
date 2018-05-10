@@ -8,6 +8,15 @@
 
 **2. Create your pages extending the Page superclass. Example:**
 
+
+### PageOne.html (HTML Template/View)
+```
+<div id="pageOneId" style="border: 5px solid red;">
+    <div>Page One</div>
+    <button id="btn_name" type="button">My button</button>
+</div>
+```
+
 ### PageOne.java (Controller)
 ```
 public class PageOne extends Page {
@@ -47,14 +56,6 @@ public class PageOne extends Page {
 }
 ```
 
-### PageOne.html (HTML Template/View)
-```
-<div id="form" style="border: 5px solid red;">
-    <div>Pagina Uno</div>
-    <button id="btn" type="button">Bottone</button>
-</div>
-```
-
 **3. Populate the PageRegistry with all your pages, create a new router in your app entry point and call the router.listenUrlChanges() method to startup the router**
 
 ```
@@ -77,4 +78,13 @@ public class MyModuleEntryPoint implements EntryPoint {
 		PageRegister.setMainPage(firstPage);
 	}
 }
+```
+
+**4. From your Pages you use the router in this way. For example to go from PageOne to PageTwo call the method Router.go(SecondPage.class) in PageOne. Example:**
+
+```
+HTMLButtonElement button = (HTMLButtonElement) document.getElementById("btn");
+button.addEventListener(BrowserEvents.CLICK, clickEvent -> {
+	Router.go(SecondPage.class);
+});
 ```
