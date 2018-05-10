@@ -80,7 +80,7 @@ public class MyModuleEntryPoint implements EntryPoint {
 }
 ```
 
-**4. From your Pages you use the router in this way. For example to go from PageOne to PageTwo call the method Router.go(SecondPage.class) in PageOne. Example:**
+**4. From your Pages you use the router as shown below. For example to go from PageOne to PageTwo call the method Router.go(SecondPage.class) in PageOne. Example:**
 
 ```
 HTMLButtonElement button = (HTMLButtonElement) document.getElementById("btn");
