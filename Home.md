@@ -6,25 +6,66 @@
 
 `<inherits name="com.matteoveroni.gwthistoryrouter.GwtHistoryRouter" />`
 
-2. Populate the PageRegistry with all your pages and create a new router in your app entry point
+2. Create your pages extending the Page superclass. Example: 
 
-`public class EntrySecondoModulo implements EntryPoint {`
+```
+public class PageOne extends Page {
+	
+	public PageOne() {
+		super(PageOne.class);
+	}
 
-	`private static final String APP_URL = "http://localhost:8080/app/";`
+	public interface PageOneResource extends ClientBundle {
+		PageOneResource INSTANCE = GWT.create(PageOneResource.class);
 
-	`@Override`
-	`public void onModuleLoad() {`
-		`populatePageRegister();`
+		@Source("PageOne.html")
+                // This is the HTML template of this page
+		TextResource getResource();
+	}
 
-		`Router router = new Router(APP_URL, PageRegister.getMainPage().getURLHash());`
-		`router.listenUrlChanges();`
-	`}`
+	@Override
+	public String getHtmlText() {
+		return PageOneResource.INSTANCE.getResource().getText();
+	}
+	
+	@Override
+        // This method is called when the page is used
+	public void use() {
+		super.use();     // call the superclass use method (which calls the showHtml() method to render the page
+		addHandlers();   // add the handlers to the view when the page is used
+	}
 
-	`private void populatePageRegister() {`
-		`final FirstPage firstPage = new FirtsPage();`
-		`final PageOne pageOne = new PageOne();`
-		`final PageTwo pageTwo = new PageTwo();`
-		`PageRegister.addPages(firstPage, pageOne, pageTwo);`
-		`PageRegister.setMainPage(firstPage);`
-	`}`
-`}`
+	private void addHandlers() {
+                // Search a button named btn_name in the 
+		HTMLButtonElement button = (HTMLButtonElement) document.getElementById("btn_name");
+                // Add a listener to handle the click event
+		button.addEventListener(BrowserEvents.CLICK, clickEvent -> {
+			console.log("botton pressed");
+		});
+	}
+}
+```
+
+3. Populate the PageRegistry with all your pages and create a new router in your app entry point
+
+```
+public class MyModuleEntryPoint implements EntryPoint {
+
+	private static final String APP_URL = "http://localhost:8080/app/";
+
+	@Override
+	public void onModuleLoad() {
+		populatePageRegister();
+		Router router = new Router(APP_URL, PageRegister.getMainPage().getURLHash());
+		router.listenUrlChanges();
+	}
+
+	private void populatePageRegister() {
+		final FirstPage firstPage = new FirstPage();
+		final PageOne pageOne = new PageOne();
+		final PageTwo pageTwo= new PageTwo();
+		PageRegister.addPages(firstPage, pageOne, pageTwo);
+		PageRegister.setMainPage(firstPage);
+	}
+}
+```
