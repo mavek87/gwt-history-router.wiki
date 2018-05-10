@@ -1,5 +1,7 @@
 # Welcome to the gwt-history-router wiki!
 
+***
+
 ### Usage
 
 **1. Import the module in your gwt.xml file:**
