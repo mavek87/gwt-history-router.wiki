@@ -2,12 +2,13 @@
 
 ### Usage
 
-1. Import the module in your gwt.xml file:
+**1. Import the module in your gwt.xml file:**
 
 `<inherits name="com.matteoveroni.gwthistoryrouter.GwtHistoryRouter" />`
 
-2. Create your pages extending the Page superclass. Example: 
+**2. Create your pages extending the Page superclass. Example:**
 
+### PageOne.java (Controller)
 ```
 public class PageOne extends Page {
 	
@@ -46,7 +47,15 @@ public class PageOne extends Page {
 }
 ```
 
-3. Populate the PageRegistry with all your pages and create a new router in your app entry point
+### PageOne.html (HTML Template/View)
+```
+<div id="form" style="border: 5px solid red;">
+    <div>Pagina Uno</div>
+    <button id="btn" type="button">Bottone</button>
+</div>
+```
+
+**3. Populate the PageRegistry with all your pages, create a new router in your app entry point and call the router.listenUrlChanges() method to startup the router**
 
 ```
 public class MyModuleEntryPoint implements EntryPoint {
